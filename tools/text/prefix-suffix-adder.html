@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prefix/Suffix Adder</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Prefix/Suffix Adder</h1>
+        <textarea id="text-input" rows="10" cols="50" placeholder="Enter text here..."></textarea>
+        <input type="text" id="prefix-input" placeholder="Prefix">
+        <input type="text" id="suffix-input" placeholder="Suffix">
+        <button id="add-button">Add</button>
+        <textarea id="result" rows="10" cols="50" readonly placeholder="Result..."></textarea>
+        <script>
+            const textInput = document.getElementById('text-input');
+            const prefixInput = document.getElementById('prefix-input');
+            const suffixInput = document.getElementById('suffix-input');
+            const addButton = document.getElementById('add-button');
+            const result = document.getElementById('result');
+
+            addButton.addEventListener('click', () => {
+                const lines = textInput.value.split('\n');
+                const prefixedAndSuffixedLines = lines.map(line => `${prefixInput.value}${line}${suffixInput.value}`);
+                result.value = prefixedAndSuffixedLines.join('\n');
+            });
+        </script>
+    </main>
+</body>
+</html>

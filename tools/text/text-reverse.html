@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Reverse</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Text Reverse</h1>
+        <textarea id="text-input" rows="10" cols="50"></textarea>
+        <button id="reverse-button">Reverse</button>
+        <textarea id="result" rows="10" cols="50" readonly></textarea>
+        <script>
+            const textInput = document.getElementById('text-input');
+            const reverseButton = document.getElementById('reverse-button');
+            const result = document.getElementById('result');
+            reverseButton.addEventListener('click', () => {
+                result.value = textInput.value.split('').reverse().join('');
+            });
+        </script>
+    </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image to Base64</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Image to Base64</h1>
+        <input type="file" id="image-input" accept="image/*">
+        <textarea id="result" rows="10" cols="50" readonly placeholder="Base64 string..."></textarea>
+        <script>
+            const imageInput = document.getElementById('image-input');
+            const result = document.getElementById('result');
+
+            imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        result.value = e.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>

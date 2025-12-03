@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Cropper</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.css">
+    <style>
+        .img-container {
+            width: 100%;
+            max-width: 600px;
+            margin-top: 20px;
+        }
+        img {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Image Cropper</h1>
+        <input type="file" id="image-input" accept="image/*">
+        <div class="img-container">
+            <img id="image-to-crop" src="" alt="">
+        </div>
+        <button id="crop-button">Crop Image</button>
+        <canvas id="result"></canvas>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.12/cropper.min.js"></script>
+        <script>
+            const imageInput = document.getElementById('image-input');
+            const imageToCrop = document.getElementById('image-to-crop');
+            const cropButton = document.getElementById('crop-button');
+            const resultCanvas = document.getElementById('result');
+            let cropper;
+
+            imageInput.addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imageToCrop.src = e.target.result;
+                        if (cropper) {
+                            cropper.destroy();
+                        }
+                        cropper = new Cropper(imageToCrop, {
+                            aspectRatio: 16 / 9,
+                            viewMode: 1,
+                        });
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            cropButton.addEventListener('click', () => {
+                if (cropper) {
+                    const croppedCanvas = cropper.getCroppedCanvas();
+                    resultCanvas.width = croppedCanvas.width;
+                    resultCanvas.height = croppedCanvas.height;
+                    const context = resultCanvas.getContext('2d');
+                    context.drawImage(croppedCanvas, 0, 0);
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>

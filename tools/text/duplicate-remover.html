@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Remover</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Duplicate Remover</h1>
+        <textarea id="text-input" rows="10" cols="50" placeholder="Enter text here..."></textarea>
+        <button id="remove-button">Remove Duplicates</button>
+        <textarea id="result" rows="10" cols="50" readonly placeholder="Result..."></textarea>
+        <script>
+            const textInput = document.getElementById('text-input');
+            const removeButton = document.getElementById('remove-button');
+            const result = document.getElementById('result');
+
+            removeButton.addEventListener('click', () => {
+                const lines = textInput.value.split('\n');
+                const uniqueLines = [...new Set(lines)];
+                result.value = uniqueLines.join('\n');
+            });
+        </script>
+    </main>
+</body>
+</html>

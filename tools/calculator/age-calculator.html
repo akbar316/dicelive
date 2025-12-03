@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Age Calculator</h1>
+        <input type="date" id="birth-date-input">
+        <button id="calculate-button">Calculate</button>
+        <p>Your age is: <span id="age"></span></p>
+        <script>
+            const birthDateInput = document.getElementById('birth-date-input');
+            const calculateButton = document.getElementById('calculate-button');
+            const ageSpan = document.getElementById('age');
+
+            calculateButton.addEventListener('click', () => {
+                const birthDate = new Date(birthDateInput.value);
+                if (birthDate) {
+                    const today = new Date();
+                    let age = today.getFullYear() - birthDate.getFullYear();
+                    const m = today.getMonth() - birthDate.getMonth();
+                    if (m < 0 || (m === 0 && today.getDate() < birthDate.getDate())) {
+                        age--;
+                    }
+                    ageSpan.textContent = age;
+                }
+            });
+        </script>
+    </main>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Diff Checker</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <style>
+        .diff-output del { background-color: #ffdddd; }
+        .diff-output ins { background-color: #ddffdd; }
+    </style>
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Text Diff Checker</h1>
+        <div style="display: flex; gap: 20px;">
+            <textarea id="text-input-1" rows="10" cols="40" placeholder="Text 1..."></textarea>
+            <textarea id="text-input-2" rows="10" cols="40" placeholder="Text 2..."></textarea>
+        </div>
+        <button id="diff-button">Check Difference</button>
+        <div id="result" class="diff-output"></div>
+        <script src="https://cdn.jsdelivr.net/npm/diff@5.0.0/dist/diff.min.js"></script>
+        <script>
+            const textInput1 = document.getElementById('text-input-1');
+            const textInput2 = document.getElementById('text-input-2');
+            const diffButton = document.getElementById('diff-button');
+            const result = document.getElementById('result');
+
+            diffButton.addEventListener('click', () => {
+                const diff = Diff.diffChars(textInput1.value, textInput2.value);
+                let html = '';
+                diff.forEach(part => {
+                    const color = part.added ? 'ins' : part.removed ? 'del' : 'span';
+                    html += `<${color}>${part.value}</${color}>`;
+                });
+                result.innerHTML = html;
+            });
+        </script>
+    </main>
+</body>
+</html>

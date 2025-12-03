@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lorem Ipsum Generator</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">
+                <a href="../../">Dicetools</a>
+            </div>
+        </div>
+    </header>
+    <main class="container">
+        <h1>Lorem Ipsum Generator</h1>
+        <input type="number" id="paragraphs-input" value="5" min="1" max="100">
+        <button id="generate-button">Generate</button>
+        <div id="result"></div>
+        <script>
+            const paragraphsInput = document.getElementById('paragraphs-input');
+            const generateButton = document.getElementById('generate-button');
+            const result = document.getElementById('result');
+
+            generateButton.addEventListener('click', () => {
+                const loremIpsum = [
+                    'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.',
+                    'Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+                    'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+                    'Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
+                ];
+                let html = '';
+                for (let i = 0; i < paragraphsInput.value; i++) {
+                    html += `<p>${loremIpsum[i % loremIpsum.length]}</p>`;
+                }
+                result.innerHTML = html;
+            });
+        </script>
+    </main>
+</body>
+</html>
